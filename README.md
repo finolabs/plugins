@@ -39,7 +39,7 @@ codex plugin add finolabs-vibecode@finolabs
 **Antigravity** (in a terminal):
 
 ```bash
-agy plugin install https://github.com/finolabs/vibecode
+agy plugin install https://github.com/finolabs/vibecode/tree/v0.3.7
 ```
 
 ## Plugins
@@ -94,12 +94,12 @@ codex plugin add agybird@finolabs             # reinstall what you removed
 Antigravity 1.4 resolves `plugin@marketplace` only for its official marketplace (`antigravity-plugins-official`); `agy plugin install agybird@finolabs` answers "unknown marketplace". Install each plugin from its repository:
 
 ```bash
-agy plugin install https://github.com/finolabs/vibecode
+agy plugin install https://github.com/finolabs/vibecode/tree/v0.3.7
 ```
 
 ### Other agents
 
-Plugins that ship agent skills also install through [skills.sh](https://skills.sh), for example `npx skills add finolabs/vibecode`.
+Plugins that ship agent skills also install through [skills.sh](https://skills.sh), for example `npx skills add https://github.com/finolabs/vibecode/tree/v0.3.7`.
 
 ## For AI agents
 
