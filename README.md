@@ -18,6 +18,8 @@ Add <code>finolabs/plugins</code> once on Claude Code or Codex, then install any
   <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-per%20repository-7FE2CE" alt="Antigravity: install per repository"></a>
 </p>
 
+<p align="center">Browse the catalog on <a href="https://finolabs.io/marketplace/">finolabs.io</a>.</p>
+
 ## Install at a glance
 
 Run the commands for your host, then open a new chat. See [Install](#install) for updates, migration and other agents.
