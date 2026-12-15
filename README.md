@@ -52,7 +52,7 @@ One catalog for the FINOLABS plugins, so each agent shows them together under **
 
 | Plugin | What it does |
 | --- | --- |
-| [vibebiz](https://github.com/finolabs/vibebiz) | A product owner for founders and business leaders: turns a vague idea for a system, an AI use or an automation into a clear, challenged, measurable PRD. |
+| [vibebiz](https://github.com/finolabs/vibebiz) | A product owner for founders and business leaders: interviews you until a vague idea is clear, challenged and measurable, then packages it as a board deck. |
 | [finolabs-vibecode](https://github.com/finolabs/vibecode) | Review gates, delegation and verification for AI coding agents: 16 skills the model calls, 4 commands you type, about 2,400 tokens at session start. |
 | [agybird](https://github.com/finolabs/agybird) | Delegate code work, image generation or editing, and general tasks to the official Google Antigravity CLI through an existing Gemini subscription. |
 | [vietnamizer](https://github.com/finolabs/vietnamizer) | Viết và biên tập tiếng Việt tự nhiên hơn, giữ ý, dữ kiện, code và giọng người viết; hỏi “Vietnamizer làm được gì?” để xem tính năng và thiết lập giọng. |
