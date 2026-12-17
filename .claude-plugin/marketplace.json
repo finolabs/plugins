@@ -12,9 +12,9 @@
       "source": {
         "source": "github",
         "repo": "finolabs/vibebiz",
-        "ref": "v0.2.1"
+        "ref": "v0.2.2"
       },
-      "description": "A product owner for founders and business leaders: interviews you until a vague idea is clear, challenged and measurable, then packages it as a board deck.",
+      "description": "A strategist for founders and business leaders: interviews you until a vague idea is clear, challenged and measurable, then packages it as a board deck.",
       "homepage": "https://github.com/finolabs/vibebiz",
       "repository": "https://github.com/finolabs/vibebiz",
       "license": "PolyForm-Noncommercial-1.0.0",
