@@ -43,7 +43,7 @@ codex plugin add finolabs-vibecode@finolabs
 **Antigravity** (in a terminal):
 
 ```bash
-agy plugin install https://github.com/finolabs/vibecode/tree/v0.4.1
+agy plugin install https://github.com/finolabs/vibecode/tree/v0.4.2
 ```
 
 ## Plugins
@@ -98,7 +98,7 @@ codex plugin add agybird@finolabs             # reinstall what you removed
 Antigravity 1.4 resolves `plugin@marketplace` only for its official marketplace (`antigravity-plugins-official`); `agy plugin install agybird@finolabs` answers "unknown marketplace". Install each plugin from its repository:
 
 ```bash
-agy plugin install https://github.com/finolabs/vibecode/tree/v0.4.1
+agy plugin install https://github.com/finolabs/vibecode/tree/v0.4.2
 ```
 
 ### Other agents
