@@ -18,7 +18,7 @@ Add <code>finolabs/plugins</code> once on Claude Code or Codex, then install any
   <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-per%20repository-7FE2CE" alt="Antigravity: install per repository"></a>
 </p>
 
-<p align="center">The FINOLABS plugin marketplace for Claude Code and Codex, with vibebiz, vibecode, vietnamizer and markmap-skills.</p>
+<p align="center">The FINOLABS plugin marketplace for Claude Code and Codex, with vibebiz, vibecode, vietnamizer, markmap-skills and vibestudio.</p>
 
 <p align="center">Browse the catalog on <a href="https://finolabs.io/marketplace/">finolabs.io</a>.</p>
 
@@ -57,6 +57,7 @@ One catalog for the FINOLABS plugins, so each agent shows them together under **
 | [agybird](https://github.com/finolabs/agybird) | Delegate code work, image generation or editing, and general tasks to the official Google Antigravity CLI through an existing Gemini subscription. |
 | [vietnamizer](https://github.com/finolabs/vietnamizer) | Viết và biên tập tiếng Việt tự nhiên hơn, giữ ý, dữ kiện, code và giọng người viết; hỏi “Vietnamizer làm được gì?” để xem tính năng và thiết lập giọng. |
 | [markmap-skills](https://github.com/finolabs/markmap-skills) | Turn notes and documents into editable Markdown and interactive Markmap mindmaps, for Claude Code, Codex and Antigravity. No background daemon. |
+| [vibestudio](https://github.com/finolabs/vibestudio) | Make narrated, code-rendered films with agents: creative direction in words, narration, shot-list and frame checks, build compare, delivery check, video review. |
 
 Each plugin carries its own license. [vibebiz](https://github.com/finolabs/vibebiz) is source-available, not open source: PolyForm Noncommercial 1.0.0, and a business needs its written commercial license. In Claude Cowork, install it from its [latest release](https://github.com/finolabs/vibebiz/releases/latest).
 
@@ -73,7 +74,7 @@ claude plugin marketplace add finolabs/plugins
 claude plugin install finolabs-vibecode@finolabs
 ```
 
-Install any other plugin the same way (`agybird@finolabs`, `vietnamizer@finolabs`, `markmap-skills@finolabs`). Update the catalog with `claude plugin marketplace update finolabs`.
+Install any other plugin the same way (`agybird@finolabs`, `vietnamizer@finolabs`, `markmap-skills@finolabs`, `vibestudio@finolabs`). Update the catalog with `claude plugin marketplace update finolabs`.
 
 ### Codex
 
