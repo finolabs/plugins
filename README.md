@@ -18,7 +18,7 @@ Add <code>finolabs/plugins</code> once on Claude Code or Codex, then install any
   <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-per%20repository-7FE2CE" alt="Antigravity: install per repository"></a>
 </p>
 
-<p align="center">The FINOLABS plugin marketplace for Claude Code and Codex, with vibebiz, vibecode, vietnamizer and markmap-skills.</p>
+<p align="center">The FINOLABS plugin marketplace for Claude Code and Codex, with vibebiz, vibecode, vietnamizer, markmap-skills and vibestudio.</p>
 
 <p align="center">Browse the catalog on <a href="https://finolabs.io/marketplace/">finolabs.io</a>.</p>
 
@@ -48,7 +48,7 @@ agy plugin install https://github.com/finolabs/vibecode/tree/v0.4.3
 
 ## Plugins
 
-One catalog for the FINOLABS plugins, so each agent shows them together under **Finolabs**. Each plugin lives in its own repository under [github.com/finolabs](https://github.com/finolabs), with its own releases, issues and license; this repository only lists them. `finolabs/plugins` is the only official FINOLABS catalog. Installs track each plugin's default branch, which its repository protects with required pull requests and checks, with four exceptions: the Claude Code catalog pins `finolabs-vibecode`, `vietnamizer`, `agybird` and `vibebiz` to release tags (`ref` in their `source`), moved to each new release by a pull request here. The `finolabs-vibecode` pin was checked on 2026-11-05, the `agybird` pin at v0.4.1 on 2026-11-11 and the `vibebiz` pin at v0.1.7 on 2026-11-17 to install that tag's commit; the `vietnamizer` pin has not yet been checked against an install. The Codex catalog pins `finolabs-vibecode` to the same tag (`ref` in its `source`, which `scripts/check-catalogs.py` requires to equal the Claude Code pin) and lists the other plugins without a pin; on 2026-11-17 a Codex reinstall from this catalog at `ref` v0.3.2 installed 0.3.2. On Codex, `vibebiz@finolabs` was installed from this catalog on 2026-11-17 and, with no pin, installed the plugin's default branch. To pin another release on Codex, add the plugin's own repository at its tag (`codex plugin marketplace add finolabs/<plugin>@v<version>`).
+One catalog for the FINOLABS plugins, so each agent shows them together under **Finolabs**. Each plugin lives in its own repository under [github.com/finolabs](https://github.com/finolabs), with its own releases, issues and license; this repository only lists them. `finolabs/plugins` is the only official FINOLABS catalog. Installs track each plugin's default branch, which its repository protects with required pull requests and checks, with five exceptions: the Claude Code catalog pins `finolabs-vibecode`, `vietnamizer`, `agybird`, `vibebiz` and `vibestudio` to release tags (`ref` in their `source`), moved to each new release by a pull request here. The `finolabs-vibecode` pin was checked on 2026-11-05, the `agybird` pin at v0.4.1 on 2026-11-11 and the `vibebiz` pin at v0.1.7 on 2026-11-17 to install that tag's commit; the `vibestudio` pin at v0.1.2 was checked on 2026-12-25 to install 0.1.2 on both hosts; the `vietnamizer` pin has not yet been checked against an install. The Codex catalog pins `finolabs-vibecode`, `vibebiz` and `vibestudio` to the same tags (`ref` in their `source`, which `scripts/check-catalogs.py` requires to equal the Claude Code pin) and lists the other plugins without a pin; on 2026-11-17 a Codex reinstall from this catalog at `ref` v0.3.2 installed 0.3.2. On 2026-11-17, before its pin, `vibebiz@finolabs` installed the plugin's default branch on Codex. To pin another release on Codex, add the plugin's own repository at its tag (`codex plugin marketplace add finolabs/<plugin>@v<version>`).
 
 | Plugin | What it does |
 | --- | --- |
@@ -57,6 +57,7 @@ One catalog for the FINOLABS plugins, so each agent shows them together under **
 | [agybird](https://github.com/finolabs/agybird) | Delegate code work, image generation or editing, and general tasks to the official Google Antigravity CLI through an existing Gemini subscription. |
 | [vietnamizer](https://github.com/finolabs/vietnamizer) | Viết và biên tập tiếng Việt tự nhiên hơn, giữ ý, dữ kiện, code và giọng người viết; hỏi “Vietnamizer làm được gì?” để xem tính năng và thiết lập giọng. |
 | [markmap-skills](https://github.com/finolabs/markmap-skills) | Turn notes and documents into editable Markdown and interactive Markmap mindmaps, for Claude Code, Codex and Antigravity. No background daemon. |
+| [vibestudio](https://github.com/finolabs/vibestudio) | Make narrated, code-rendered films with agents: creative direction in words, narration, shot-list and frame checks, build compare, delivery check, video review. |
 
 Each plugin carries its own license. [vibebiz](https://github.com/finolabs/vibebiz) is source-available, not open source: PolyForm Noncommercial 1.0.0, and a business needs its written commercial license. In Claude Cowork, install it from its [latest release](https://github.com/finolabs/vibebiz/releases/latest).
 
@@ -73,7 +74,7 @@ claude plugin marketplace add finolabs/plugins
 claude plugin install finolabs-vibecode@finolabs
 ```
 
-Install any other plugin the same way (`agybird@finolabs`, `vietnamizer@finolabs`, `markmap-skills@finolabs`). Update the catalog with `claude plugin marketplace update finolabs`.
+Install any other plugin the same way (`agybird@finolabs`, `vietnamizer@finolabs`, `markmap-skills@finolabs`, `vibestudio@finolabs`). Update the catalog with `claude plugin marketplace update finolabs`.
 
 ### Codex
 
