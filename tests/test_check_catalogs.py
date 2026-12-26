@@ -1,12 +1,19 @@
 """Tests for scripts/check-catalogs.py: the catalogs pass, each planted break fails."""
 
+import io
 import json
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.request
+from contextlib import redirect_stderr, redirect_stdout
+from email.message import Message
 from pathlib import Path
+from unittest.mock import patch
+from urllib.response import addinfourl
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -300,6 +307,122 @@ class RemoteManifestsTest(unittest.TestCase):
         result = self.check()
         self.assertEqual(result.returncode, 1)
         self.assertIn("'markmap-skills': cannot read .antigravity-plugin/plugin.json", result.stdout)
+
+
+class RemoteAuthenticationTest(unittest.TestCase):
+    api = "https://api.github.com"
+    raw = "https://raw.githubusercontent.com"
+    token = "catalogtestword"
+    repo = "finolabs/example"
+    manifests = (".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".antigravity-plugin/plugin.json")
+
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.manifest = {"name": "example", "description": "x" * 120, "keywords": ["example"]}
+        for name, source in (
+            (".claude-plugin/marketplace.json", {"source": "github", "repo": self.repo, "ref": "v1"}),
+            (".agents/plugins/marketplace.json", {"source": "url", "url": f"https://github.com/{self.repo}.git", "ref": "v1"}),
+        ):
+            path = self.root / name
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"name": "test", "plugins": [dict(self.manifest, source=source)]}))
+
+    def check(self, env, *, contents=False, errors=None, extra=None):
+        api = f"{env.get('CATALOG_API_BASE', self.api)}/repos/{self.repo}"
+        responses = {
+            f"{api}/git/ref/tags/v1": {"ref": "refs/tags/v1", "object": {"type": "commit", "sha": "abc123"}},
+            api: {"default_branch": "main"},
+            f"{api}/commits/main": {"sha": "def456"},
+            f"{api}/compare/abc123...def456": {"status": "ahead"},
+        }
+        for manifest in self.manifests:
+            url = (f"{api}/contents/{manifest}?ref=abc123" if contents
+                   else f"{self.raw}/{self.repo}/abc123/{manifest}")
+            responses[url] = self.manifest
+        responses.update(extra or {})
+        requests = []
+        token = self.token
+
+        class FakeHTTPS(urllib.request.HTTPSHandler):
+            def https_open(self, request):
+                requests.append(request)
+                url = request.full_url
+                headers = Message()
+                status, fields = (errors or {}).get(url, (200, {}))
+                for key, value in fields.items():
+                    headers[key] = value
+                body = json.dumps(responses[url] if status == 200 else None)
+                response = addinfourl(io.BytesIO(body.encode()), headers, url, status)
+                response.msg = token
+                return response
+
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), FakeHTTPS())
+        stdout, stderr = io.StringIO(), io.StringIO()
+        script = str(ROOT / "scripts/check-catalogs.py")
+        with (patch.object(urllib.request, "_opener", opener), patch("os.environ", env),
+              patch.object(sys, "argv", [script, str(self.root), "--remote"]),
+              redirect_stdout(stdout), redirect_stderr(stderr), self.assertRaises(SystemExit) as exit):
+            runpy.run_path(script, run_name="__main__")
+        output = stdout.getvalue()
+        self.assertNotIn(self.token, output)
+        self.assertNotIn(self.token, stderr.getvalue())
+        return exit.exception.code, output, requests
+
+    def test_token_authenticates_api_and_reads_contents_at_pinned_commit(self):
+        code, output, requests = self.check({"CATALOG_API_TOKEN": self.token}, contents=True)
+        self.assertEqual(code, 0, output)
+        for request in requests:
+            self.assertEqual(request.get_header("Authorization"), f"Bearer {self.token}")
+        self.assertEqual([request.full_url for request in requests if request.has_header("Accept")], [
+            f"{self.api}/repos/{self.repo}/contents/{manifest}?ref=abc123" for manifest in self.manifests
+        ])
+        for request in requests[-len(self.manifests):]:
+            self.assertEqual(request.get_header("Accept"), "application/vnd.github.raw+json")
+
+    def test_anonymous_or_overridden_api_reads_raw_manifests_without_authorization(self):
+        for env in ({}, {"CATALOG_API_TOKEN": ""},
+                    {"CATALOG_API_TOKEN": self.token, "CATALOG_API_BASE": f"{self.api}.evil.example"}):
+            with self.subTest(settings=tuple(env)):
+                code, output, requests = self.check(env)
+                self.assertEqual(code, 0, output)
+                self.assertTrue(all(not request.has_header("Authorization") for request in requests))
+                self.assertEqual([request.full_url for request in requests[-len(self.manifests):]], [
+                    f"{self.raw}/{self.repo}/abc123/{manifest}" for manifest in self.manifests
+                ])
+
+    def test_redirect_drops_authorization(self):
+        tag = f"{self.api}/repos/{self.repo}/git/ref/tags/v1"
+        for target in (self.api, self.raw):
+            with self.subTest(target=target):
+                redirected = f"{target}/redirected-tag"
+                code, output, requests = self.check(
+                    {"CATALOG_API_TOKEN": self.token}, contents=True,
+                    errors={tag: (302, {"Location": redirected})},
+                    extra={redirected: {"ref": "refs/tags/v1", "object": {"type": "commit", "sha": "abc123"}}},
+                )
+                self.assertEqual(code, 0, output)
+                self.assertEqual(requests[0].get_header("Authorization"), f"Bearer {self.token}")
+                self.assertEqual(requests[1].full_url, redirected)
+                self.assertFalse(requests[1].has_header("Authorization"))
+
+    def test_rate_limit_reports_status_for_tag_and_manifest(self):
+        api = f"{self.api}/repos/{self.repo}"
+        for path, message in (
+            ("git/ref/tags/v1", "cannot verify tag 'v1' on the default branch"),
+            ("contents/.codex-plugin/plugin.json?ref=abc123", "cannot read .codex-plugin/plugin.json"),
+        ):
+            with self.subTest(path=path):
+                url = f"{api}/{path}"
+                code, output, requests = self.check(
+                    {"CATALOG_API_TOKEN": self.token}, contents=True,
+                    errors={url: (403, {"x-ratelimit-remaining": "0"})},
+                )
+                self.assertEqual(code, 1)
+                self.assertIn(f"{message} (HTTPError 403, rate limit reached)", output)
+                self.assertEqual(sum(request.full_url == url for request in requests), 1)
+                self.assertTrue(all(request.full_url.startswith(f"{self.api}/") for request in requests))
 
 
 if __name__ == "__main__":

@@ -8,12 +8,16 @@ manifests (Claude Code, Codex and Antigravity) and confirm their `name`,
 must belong to an owner in OWNERS, so a catalog edit cannot point a plugin at
 a look-alike fork. Pass a repository root as the first argument to check
 another copy of the catalogs (the tests do).
+
+With CATALOG_API_TOKEN set, --remote authenticates GitHub API reads and
+fetches manifests through that API. The token goes only to https://api.github.com.
 """
 
 import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -97,9 +101,33 @@ if "--remote" in sys.argv:
     if not api_base.startswith(("https://", "file://")):
         sys.exit("CATALOG_API_BASE must start with https:// or file://")
 
-    def fetch_json(url):
-        with urllib.request.urlopen(url, timeout=20) as response:
-            return json.load(response)
+    def is_github_api(url):
+        parts = urllib.parse.urlsplit(url)
+        return parts.scheme == "https" and parts.netloc.lower() == "api.github.com"
+
+    token = os.environ.get("CATALOG_API_TOKEN")
+    use_contents_api = bool(token) and is_github_api(api_base)
+
+    def fetch_json(url, *, accept=None):
+        request = urllib.request.Request(url)
+        if use_contents_api and is_github_api(request.full_url):
+            request.add_unredirected_header("Authorization", f"Bearer {token}")
+        if accept:
+            request.add_header("Accept", accept)
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            error.close()
+            raise
+
+    def fetch_error(error):
+        name = type(error).__name__
+        if isinstance(error, urllib.error.HTTPError):
+            name += f" {error.code}"
+            if error.code == 429 or (error.headers and error.headers.get("x-ratelimit-remaining") == "0"):
+                name += ", rate limit reached"
+        return name
 
     def pinned_commit(repo, ref):
         if not isinstance(ref, str) or not ref or any(part in ("", ".", "..") for part in ref.split("/")):
@@ -142,16 +170,18 @@ if "--remote" in sys.argv:
         if "ref" in entry["source"]:
             try:
                 revision = pinned_commit(repo, ref)
-            except Exception:  # noqa: BLE001 - fail closed for invalid or inaccessible pins
-                problems.append(f"{entry['name']!r}: cannot verify tag {ref!r} on the default branch")
+            except Exception as error:  # noqa: BLE001 - fail closed for invalid or inaccessible pins
+                problems.append(f"{entry['name']!r}: cannot verify tag {ref!r} on the default branch ({fetch_error(error)})")
                 continue
         for manifest in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".antigravity-plugin/plugin.json"):
-            url = f"{base}/{repo}/{revision}/{manifest}"
             try:
-                with urllib.request.urlopen(url, timeout=20) as response:
-                    data = json.load(response)
+                if use_contents_api:
+                    url = f"{api_base}/repos/{repo}/contents/{manifest}?ref={revision}"
+                    data = fetch_json(url, accept="application/vnd.github.raw+json")
+                else:
+                    data = fetch_json(f"{base}/{repo}/{revision}/{manifest}")
             except Exception as error:  # noqa: BLE001 - report any fetch or parse failure
-                problems.append(f"{entry['name']!r}: cannot read {manifest} ({error.__class__.__name__})")
+                problems.append(f"{entry['name']!r}: cannot read {manifest} ({fetch_error(error)})")
                 continue
             if not isinstance(data, dict):
                 problems.append(f"{entry['name']!r}: {manifest} is not a JSON object")
