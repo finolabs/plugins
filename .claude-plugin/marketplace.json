@@ -115,7 +115,7 @@
       "source": {
         "source": "github",
         "repo": "finolabs/vibestudio",
-        "ref": "v0.6.1"
+        "ref": "v0.7.0"
       },
       "description": "Make narrated, code-rendered films with agents: sketched storyboard, creative direction, narration, shot-list and frame checks, delivery check, video review.",
       "homepage": "https://github.com/finolabs/vibestudio",
