@@ -12,7 +12,7 @@
       "source": {
         "source": "github",
         "repo": "finolabs/vibebiz",
-        "ref": "v0.2.3"
+        "ref": "v0.2.4"
       },
       "description": "A strategist for founders and business leaders: finds the question that matters, recommends one course and packages your decision as a board deck.",
       "homepage": "https://github.com/finolabs/vibebiz",
