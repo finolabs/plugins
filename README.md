@@ -43,7 +43,7 @@ codex plugin add finolabs-vibecode@finolabs
 **Antigravity** (in a terminal):
 
 ```bash
-agy plugin install https://github.com/finolabs/vibecode/tree/v0.4.8
+agy plugin install https://github.com/finolabs/vibecode/tree/v0.5.0
 ```
 
 ## Plugins
@@ -53,7 +53,7 @@ One catalog for the FINOLABS plugins, so each agent shows them together under **
 | Plugin | What it does |
 | --- | --- |
 | [vibebiz](https://github.com/finolabs/vibebiz) | A strategist for founders and business leaders: finds the question that matters, recommends one course and packages your decision as a board deck. |
-| [finolabs-vibecode](https://github.com/finolabs/vibecode) | Review gates, delegation and verification for AI coding agents: 16 skills the model calls, 4 commands you type, about 2,400 tokens at session start. |
+| [finolabs-vibecode](https://github.com/finolabs/vibecode) | Review gates, delegation and verification for AI coding agents: 14 skills the model calls, 4 commands you type, about 2,300 tokens at session start. |
 | [agybird](https://github.com/finolabs/agybird) | Delegate code work, image generation or editing, and general tasks to the official Google Antigravity CLI through an existing Gemini subscription. |
 | [vietnamizer](https://github.com/finolabs/vietnamizer) | Viết và biên tập tiếng Việt tự nhiên hơn, giữ ý, dữ kiện, code và giọng người viết; hỏi “Vietnamizer làm được gì?” để xem tính năng và thiết lập giọng. |
 | [markmap-skills](https://github.com/finolabs/markmap-skills) | Turn notes and documents into editable Markdown and interactive Markmap mindmaps, for Claude Code, Codex and Antigravity. No background daemon. |
@@ -99,12 +99,12 @@ codex plugin add agybird@finolabs             # reinstall what you removed
 Antigravity 1.4 resolves `plugin@marketplace` only for its official marketplace (`antigravity-plugins-official`); `agy plugin install agybird@finolabs` answers "unknown marketplace". Install each plugin from its repository:
 
 ```bash
-agy plugin install https://github.com/finolabs/vibecode/tree/v0.4.8
+agy plugin install https://github.com/finolabs/vibecode/tree/v0.5.0
 ```
 
 ### Other agents
 
-Plugins that ship agent skills also install through [skills.sh](https://skills.sh), for example `npx skills add https://github.com/finolabs/vibecode/tree/v0.4.8`.
+Plugins that ship agent skills also install through [skills.sh](https://skills.sh), for example `npx skills add https://github.com/finolabs/vibecode/tree/v0.5.0`.
 
 ## For AI agents
 
